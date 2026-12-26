@@ -32,7 +32,7 @@ const load = src => cache[src] ??= (async () => {
   const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = url; }); return i;
 })();
 
-/* ---------- Brush: a row of bristles, used by the hero and the easel ---------- */
+/* ---------- Brush: a row of bristles in solid color, used by the easel ---------- */
 function brush(ctx, a, b, size, style, vary) {
   const len = Math.hypot(b.x - a.x, b.y - a.y); if (len < .5) return;
   const nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len, n = Math.max(7, Math.round(size / 4));
@@ -46,17 +46,34 @@ function brush(ctx, a, b, size, style, vary) {
     ctx.beginPath(); ctx.moveTo(a.x + nx * o - ux, a.y + ny * o - uy); ctx.lineTo(b.x + nx * o + ux, b.y + ny * o + uy); ctx.stroke();
   }
 }
+/* Every touch point since the last frame; Safari can return an empty list, so fall back to the event itself */
+const points = e => { const l = e.getCoalescedEvents?.(); return l?.length ? l : [e]; };
 const picks = (box, fn, multi) => { box.innerHTML = IDS.map(i => `<button data-id="${i}" aria-pressed="false" aria-label="${ART[i].title}"><img src="img/${i}-s.jpg" alt=""></button>`).join(''); const b = [...box.children]; b.forEach(e => e.onclick = () => { if (!multi) press(b, e); fn(e.dataset.id, e); }); return b; };
 
 /* ---------- Hero: paint color into the line drawing ---------- */
 {
   const cv = $('#reveal'), c = cv.getContext('2d'), W = cv.width, H = cv.height;
-  let pattern, line, now, run = 0, last;
+  let art, line, now, run = 0, last;
   const cover = (img, ctx) => { const s = Math.max(W / img.width, H / img.height); ctx.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s); };
+  /* Clips to the bristle shapes and draws the painting itself through them.
+     Avoids canvas patterns: they can come out solid black on phones. */
+  function reveal(a, b, size) {
+    const len = Math.hypot(b.x - a.x, b.y - a.y); if (len < .5 || !art) return;
+    const ux = (b.x - a.x) / len, uy = (b.y - a.y) / len, n = Math.round(size / 4);
+    c.save(); c.beginPath();
+    for (let i = 0; i < n; i++) {
+      const seed = Math.sin(i * 91.7) * .5 + .5, o = (i / (n - 1) - .5) * size, edge = Math.abs(o) / size * 2;
+      if (Math.random() < edge * edge * .14) continue;
+      const w = size / n * (1.5 + seed) / 2, e = w + (seed - .5) * size * .18, l = o - w, r = o + w;
+      const x0 = a.x - ux * e, y0 = a.y - uy * e, x1 = b.x + ux * e, y1 = b.y + uy * e;
+      c.moveTo(x0 - uy * l, y0 + ux * l); c.lineTo(x1 - uy * l, y1 + ux * l); c.lineTo(x1 - uy * r, y1 + ux * r); c.lineTo(x0 - uy * r, y0 + ux * r); c.closePath();
+    }
+    c.clip(); cover(art, c); c.restore();
+  }
   const blank = () => { c.fillStyle = '#fbf6ff'; c.fillRect(0, 0, W, H); cover(line, c); };
   /* A loose zigzag from top to bottom, the way you would block in a sky */
   const path = []; for (let y = -30, k = 0; y < H + 90; y += 62, k++) for (let t = 0; t <= 1; t += .125) path.push({ x: (k % 2 ? 1 - t : t) * (W + 120) - 60, y: y + t * 40 + Math.sin(t * 9 + k) * 16 });
-  const seg = i => brush(c, path[i - 1], path[i], 118, pattern);
+  const seg = i => reveal(path[i - 1], path[i], 118);
   function auto(from, to, speed) {
     const me = ++run; let i = Math.max(1, from | 0); to = Math.min(path.length - 1, to | 0);
     if (still) { for (; i <= to; i++) seg(i); return; }
@@ -65,15 +82,14 @@ const picks = (box, fn, multi) => { box.innerHTML = IDS.map(i => `<button data-i
   async function show(id, first) {
     now = id; run++;
     const [a, l] = await Promise.all([load(`img/${id}.jpg`), load(`img/${id}-line.png`)]); if (now !== id) return;
-    const o = document.createElement('canvas'); o.width = W; o.height = H; cover(a, o.getContext('2d'));
-    pattern = c.createPattern(o, 'no-repeat'); line = l; blank();
+    art = a; line = l; blank();
     const n = path.length; if (first) { for (let i = 1; i < n * .36; i++) seg(i); auto(n * .36, n * .62, 1); } else auto(1, n * .62, 2);
   }
   const at = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
-  cv.addEventListener('pointermove', e => { if (!pattern) return; for (const ev of e.getCoalescedEvents?.() || [e]) { const p = at(ev); if (last && Math.hypot(p.x - last.x, p.y - last.y) > 5) { brush(c, last, p, 104, pattern); last = p; } last ??= p; } });
-  cv.addEventListener('pointerdown', e => { last = at(e); if (pattern) brush(c, { x: last.x - 30, y: last.y }, { x: last.x + 30, y: last.y + 6 }, 104, pattern); });
+  cv.addEventListener('pointermove', e => { if (!art) return; for (const ev of points(e)) { const p = at(ev); if (last && Math.hypot(p.x - last.x, p.y - last.y) > 5) { reveal(last, p, 104); last = p; } last ??= p; } });
+  cv.addEventListener('pointerdown', e => { last = at(e); reveal({ x: last.x - 30, y: last.y }, { x: last.x + 30, y: last.y + 6 }, 104); });
   for (const ev of ['pointerleave', 'pointerup', 'pointercancel']) cv.addEventListener(ev, () => last = null);
-  $('#fill').onclick = () => pattern && auto(1, path.length, 3);
+  $('#fill').onclick = () => art && auto(1, path.length, 3);
   $('#wipe').onclick = () => { run++; if (line) blank(); };
   const b = picks($('#heroPicks'), id => show(id)); press(b, b[1]); show('float', true);
 }
@@ -227,7 +243,7 @@ $$('#cards article').forEach(a => {
   const mix = hex => { color = hex; const v = rgb(hex); shades = [0, 7, -6, 3, -10, 10, -3].map(k => `rgb(${v.map(x => clamp(x + k, 0, 255)).join()})`); };
   const shot = () => { hist.push(c.getImageData(0, 0, W, H)); if (hist.length > 14) hist.shift(); };
   cv.addEventListener('pointerdown', e => { shot(); last = at(e); cv.setPointerCapture(e.pointerId); c.fillStyle = color; brush(c, { x: last.x - size * .2, y: last.y }, { x: last.x + size * .2, y: last.y + 2 }, size, 0, shades); });
-  cv.addEventListener('pointermove', e => { if (!last) return; for (const ev of e.getCoalescedEvents?.() || [e]) { const p = at(ev); if (Math.hypot(p.x - last.x, p.y - last.y) > 3) { brush(c, last, p, size, 0, shades); last = p; } } });
+  cv.addEventListener('pointermove', e => { if (!last) return; for (const ev of points(e)) { const p = at(ev); if (Math.hypot(p.x - last.x, p.y - last.y) > 3) { brush(c, last, p, size, 0, shades); last = p; } } });
   for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => last = null);
   $('#undo').onclick = () => { const h = hist.pop(); h ? c.putImageData(h, 0, 0) : say('Nothing left to undo'); };
   const FL = { petals: ['M385 445C370 340 320 250 225 248C165 248 130 300 95 328C75 346 62 370 68 386C110 402 190 410 240 412C300 414 345 430 380 450Z', 'M385 450C430 410 440 340 439 300C438 240 405 205 367 205C320 205 292 245 292 285C292 340 345 400 380 450Z', 'M384 452C355 405 325 391 290 391C240 391 204 440 204 478C204 510 225 528 250 527C290 523 345 485 388 456Z'] };
