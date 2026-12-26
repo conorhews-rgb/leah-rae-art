@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leah Rae Fine Art</title>
+<meta name="claude:search" content="An artist's print shop with three painted landscapes: a canyon car, hot air balloons and a lighthouse. Visitors brush color into line drawings, zoom into moving paintings, isolate single colors, hang prints to scale in a room, paint at an easel and fill a bag. Lilac and ink, with a line-drawn flower and oval frames. An interactive art gallery and storefront.">
+<meta name="description" content="Fine art prints by Leah Rae. Bold color blocked landscapes on 13 by 19 inch semi gloss poster, $20 each.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4e6ff">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#paintings">Skip to the paintings</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- The flower from Leah's logo, redrawn as vector paths -->
+    <g id="petals">
+      <path d="M385 445C370 340 320 250 225 248C165 248 130 300 95 328C75 346 62 370 68 386C110 402 190 410 240 412C300 414 345 430 380 450Z"/>
+      <path d="M385 450C430 410 440 340 439 300C438 240 405 205 367 205C320 205 292 245 292 285C292 340 345 400 380 450Z"/>
+      <path d="M384 452C355 405 325 391 290 391C240 391 204 440 204 478C204 510 225 528 250 527C290 523 345 485 388 456Z"/>
+      <path d="M682 335C680 270 605 205 575 140C558 95 575 52 615 50C660 48 720 65 775 75C810 82 822 110 815 140C800 200 740 270 684 342Z"/>
+      <path d="M680 338C670 280 600 280 565 245C548 225 550 213 565 211C600 207 640 193 665 195C705 200 715 240 709 275C704 305 690 325 678 342Z"/>
+      <path d="M684 342C740 270 770 215 800 195C850 160 905 165 940 190C970 212 980 245 968 262C955 275 930 278 900 288L700 351Q688 354 678 342Z"/>
+    </g>
+    <path id="leaf" d="M590 806C610 720 640 620 740 525C850 420 960 400 1090 458C1000 500 920 565 860 640C790 725 700 775 590 806Z"/>
+    <g id="stems"><path d="M380 450C460 485 500 570 518 640C535 710 560 760 587 808C610 860 620 940 588 1048"/><path d="M683 345C600 460 560 570 562 680C563 720 566 745 572 778"/><path d="M596 795C660 690 770 510 1003 467"/></g>
+    <g id="flower"><use href="#petals"/><use href="#leaf"/><use href="#stems"/></g>
+    <symbol id="mark" viewBox="0 0 500 612"><ellipse cx="250" cy="306" rx="246" ry="302"/><ellipse cx="250" cy="306" rx="230" ry="286"/><g transform="translate(62 116) scale(.33)" stroke-width="26"><use href="#flower"/></g></symbol>
+    <filter id="acrylic" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09 .012" numOctaves="3" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="5" diffuseConstant="1.25" lighting-color="#fff" result="l"><feDistantLight azimuth="50" elevation="52"/></feDiffuseLighting><feDisplacementMap in="SourceGraphic" in2="n" scale="16" result="d"/><feComposite in="l" in2="d" operator="in" result="lit"/><feBlend in="lit" in2="d" mode="multiply"/></filter>
+    <filter id="water" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="4" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.1 0 0 0 -.45" result="a"/><feComposite in="d" in2="a" operator="in" result="w"/><feMorphology in="d" operator="erode" radius="5" result="i"/><feComposite in="d" in2="i" operator="out" result="edge"/><feComponentTransfer in="edge" result="e2"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode in="w"/><feMergeNode in="e2"/></feMerge></filter>
+    <filter id="gouache" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="Leah Rae Fine Art, home"><svg class="line" viewBox="0 0 500 612" aria-hidden="true"><use href="#mark"/></svg><span>Leah Rae</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#paintings">Paintings</a><a href="#prints">Prints</a><a href="#wall">Your wall</a><a href="#studio">Studio</a><a href="#about">About</a>
+  </nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="bagbtn" id="bagbtn">Bag <b id="count">0</b></button>
+</header>
+
+<main>
+<section class="hero" id="home" aria-labelledby="h1">
+  <h1 id="h1" aria-label="Leah Rae Fine Art"><span>Leah</span><span>Rae</span></h1>
+  <div class="oval" id="oval"><canvas id="reveal" width="815" height="1000" role="img" aria-label="A line drawing of the painting that fills with color where you brush over it"></canvas></div>
+  <div class="intro"><p>Bold, color blocked landscapes, painted by hand and sold as fine art prints.</p><a class="btn" href="#paintings">See the paintings</a></div>
+  <div class="tools">
+    <p>Brush over the drawing to paint it in.</p>
+    <div class="picks" id="heroPicks" role="group" aria-label="Choose a drawing"></div>
+    <div class="row"><button class="link" id="fill">Paint the rest</button><button class="link" id="wipe">Start over</button></div>
+  </div>
+</section>
+
+<div id="paintings"></div>
+
+<section class="prints" id="prints" aria-labelledby="h-prints">
+  <div class="wrap">
+    <div class="head"><h2 id="h-prints">Three prints, one size</h2><p>Every print is a 13 × 19 inch semi gloss poster with a white border, ready for a frame. $20 each.</p></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="wall" id="wall" aria-labelledby="h-wall">
+  <div class="wrap head"><h2 id="h-wall">See them on a wall</h2><p>The room is drawn to scale, so this is how big a 13 × 19 print really looks. Drag the prints to move them.</p></div>
+  <div class="roombox"><svg id="room" viewBox="0 0 130 68" preserveAspectRatio="xMidYMid slice" aria-label="A room with prints on the wall"></svg></div>
+  <div class="wrap controls">
+    <fieldset><legend>Hang</legend><div class="picks" id="hang"></div></fieldset>
+    <fieldset><legend>Frame</legend><div class="seg" id="frames"></div></fieldset>
+    <fieldset><legend>Wall</legend><div class="dots" id="walls"></div></fieldset>
+    <fieldset><legend>Light</legend><div class="seg" id="light"></div></fieldset>
+    <fieldset><legend>Your room</legend><div class="row"><label class="btn small ghost" for="photo">Use my photo</label><input id="photo" type="file" accept="image/*"><button class="link" id="lineup">Line up</button><button class="link" id="drawn" hidden>Back to the drawn room</button></div>
+      <label id="sizer" hidden>Print size <input id="size" type="range" min="40" max="300" value="100"></label></fieldset>
+  </div>
+  <p class="wrap note">Frames are only shown here to help you plan. Prints ship unframed. A photo you add stays on your device.</p>
+</section>
+
+<section class="studio" id="studio" aria-labelledby="h-studio">
+  <div class="wrap head"><h2 id="h-studio">Take a turn at the easel</h2><p>This is Leah's desk. Pick a color below, or straight off the color wheels on her wall, and paint on the paper.</p></div>
+  <div class="desk" id="desk"><div class="stage" id="stage"><img src="img/studio.jpg" width="1869" height="1103" alt="Leah's desk with a table easel, two painted color wheels, jars of brushes and a mixing palette"><div class="paper" id="paper"><canvas id="paint" width="600" height="800" aria-label="Paper on the easel. Draw with a mouse or finger."></canvas><canvas id="guide" width="600" height="800" aria-hidden="true"></canvas></div></div></div>
+  <div class="wrap controls dark">
+    <fieldset class="wide"><legend>Paint, mixed from her three paintings</legend><div class="dots" id="paints"></div></fieldset>
+    <fieldset><legend>Brush</legend><div class="seg" id="brushes"></div></fieldset>
+    <fieldset><legend>Paper</legend><div class="seg" id="papers"></div></fieldset>
+    <fieldset><legend>Fix it</legend><div class="row"><button class="btn small" id="undo">Undo</button><button class="link" id="clear">New sheet</button></div></fieldset>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="h-about">
+  <div class="wrap two">
+    <div><h2 id="h-about">Hi, I'm Leah!</h2>
+      <p>My artistic journey began in 2023 when I first started experimenting with acrylic paints. However, it wasn't until I began working with watercolors and ink that I truly found my passion. Over time, I transitioned to using gouache, which is now my primary medium.</p>
+      <p>I'm currently focused on expanding my portfolio and will be sharing my completed works available for purchase on this site.</p></div>
+    <div class="mediums">
+      <figure><svg viewBox="0 0 1150 1100" role="img" aria-label="The logo flower in thick, textured acrylic"><g filter="url(#acrylic)"><g fill="none" stroke="#154e4d" stroke-width="26" stroke-linecap="round"><use href="#stems"/></g><use href="#leaf" fill="#409370"/><use href="#petals" fill="#df6b19" stroke="#b8472e" stroke-width="10"/></g></svg><figcaption>Acrylic<small>Where I started, in 2023</small></figcaption></figure>
+      <figure><svg viewBox="0 0 1150 1100" role="img" aria-label="The logo flower in loose watercolor with an ink outline"><g filter="url(#water)"><use href="#leaf" fill="#217d94"/><use href="#petals" fill="#ad3c62"/></g><g fill="none" stroke="#201824" stroke-width="7" stroke-linecap="round"><use href="#flower"/></g></svg><figcaption>Watercolor and ink<small>Where I found my passion</small></figcaption></figure>
+      <figure><svg viewBox="0 0 1150 1100" role="img" aria-label="The logo flower in flat, opaque gouache"><g filter="url(#gouache)"><g fill="none" stroke="#154e4d" stroke-width="24" stroke-linecap="round"><use href="#stems"/></g><use href="#leaf" fill="#1188a9"/><path fill="#154e4d" d="M590 806C660 690 770 510 1090 458C1000 500 920 565 860 640C790 725 700 775 590 806Z"/><use href="#petals" fill="#e3b777"/><g fill="#b24956"><path d="M385 445C330 330 230 330 68 386C110 402 190 410 240 412C300 414 345 430 380 450Z"/><path d="M385 450C430 410 440 340 439 300C438 240 405 205 367 205C410 260 400 370 380 450Z"/><path d="M682 340C690 230 760 160 775 75C810 82 822 110 815 140C800 200 740 270 684 342Z"/><path d="M684 342C760 300 880 270 968 262C955 275 930 278 900 288L700 351Z"/></g></g></svg><figcaption>Gouache<small>My primary medium now</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-labelledby="h-next">
+  <canvas id="mosaic" role="img" aria-label="A mosaic of triangles colored from the paintings"></canvas>
+  <div class="card"><h2 id="h-next">Geometric Animals</h2><p>Colorful animals in a mosaic of shapes. There are no prints in this collection yet, so follow along on Instagram to see when they arrive.</p><a class="btn" href="https://www.instagram.com/leahrae_art/">Follow @leahrae_art</a><small>Tap the mosaic to turn it into another painting.</small></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="seal line" viewBox="0 0 500 612" aria-hidden="true"><ellipse cx="250" cy="306" rx="246" ry="302"/><ellipse cx="250" cy="306" rx="234" ry="290"/><g transform="translate(94 164) scale(.27)" stroke-width="11"><use href="#flower"/></g>
+      <path id="arcT" d="M75 306A175 226 0 0 1 425 306" stroke="none"/><path id="arcB" d="M40 306A210 263 0 0 0 460 306" stroke="none"/>
+      <g class="arc"><text><textPath href="#arcT" startOffset="50%">LEAH RAE</textPath></text><text><textPath href="#arcB" startOffset="50%">FINE ART</textPath></text></g></svg>
+    <div><h2>Say hello</h2><p>Questions about a print, or an idea for one? Send Leah a message.</p><a class="btn" href="https://leahrae-art.myshopify.com/pages/contact">Write to Leah</a></div>
+    <ul><li><a href="https://www.instagram.com/leahrae_art/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61572545806062">Facebook</a></li><li><a href="https://leahrae-art.myshopify.com/#NewsletterForm--sections--18076495151331__footer">Get updates by email</a></li><li><a href="https://leahrae-art.myshopify.com/policies/privacy-policy">Privacy policy</a></li></ul>
+    <p class="copy">© 2026 Leah Rae Art</p>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="h-bag"><div class="baghead"><h2 id="h-bag">Your bag</h2><button class="link" id="closebag">Close</button></div><div id="items"></div>
+  <div class="total"><p><span>Subtotal</span><b id="sum"></b></p><a class="btn" id="checkout">Check out</a><small>Checkout opens on Leah's Shopify store, where shipping is added.</small></div></dialog>
+<div id="say" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
