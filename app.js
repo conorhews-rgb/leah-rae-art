@@ -167,7 +167,7 @@ $('#cards').innerHTML = IDS.map(i => { const a = ART[i]; return `<article><div c
 $$('#cards article').forEach(a => {
   const s = a.querySelector('.sheet'), f = a.querySelector('.flip'); let back = 0, rx = 0, ry = 0;
   const put = () => s.style.transform = `rotateX(${rx}deg) rotateY(${ry + back * 180}deg)`;
-  const turn = () => { back ^= 1; rx = ry = 0; s.classList.remove('track'); put(); f.textContent = back ? 'Back to the print' : 'Flip it over'; }; s.onclick = f.onclick = turn;
+  const turn = () => { back ^= 1; rx = ry = 0; s.classList.remove('track'); s.classList.toggle('back', !!back); put(); f.textContent = back ? 'Back to the print' : 'Flip it over'; }; s.onclick = f.onclick = turn;
   if (!still) s.parentNode.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = s.parentNode.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; rx = (.5 - y) * 13; ry = (x - .5) * 17; s.style.setProperty('--gx', x * 100 + '%'); s.style.setProperty('--gy', y * 100 + '%'); s.style.setProperty('--go', 1); put(); setTimeout(() => s.matches(':hover') && s.classList.add('track'), 500); });
   s.parentNode.addEventListener('pointerleave', () => { rx = ry = 0; s.classList.remove('track'); s.style.setProperty('--go', .25); put(); });
 });
