@@ -290,6 +290,6 @@ draw();
 /* ---------- Menu ---------- */
 const nav = $('#nav'), menu = $('#menu'), setNav = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
 menu.onclick = () => setNav(!nav.classList.contains('open')); nav.onclick = () => setNav(false);
-const navIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id))), { rootMargin: '-45% 0px -50%' });
+const inView = new Set(), navIO = new IntersectionObserver(es => { es.forEach(e => inView[e.isIntersecting ? 'add' : 'delete'](e.target.id)); const id = [...inView].pop(); nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + id)); }, { rootMargin: '-45% 0px -50%' });
 ['home', 'paintings', 'prints', 'wall', 'studio', 'about'].forEach(i => navIO.observe($('#' + i)));
 }
